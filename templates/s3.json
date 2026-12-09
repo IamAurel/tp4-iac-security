@@ -1,0 +1,40 @@
+{
+ "Description": "S3 bucket",
+ "Outputs": {
+  "S3Bucket": {
+   "Description": "Bucket Created! ;)",
+   "Value": {
+    "Ref": "S3Bucket"
+   }
+  }
+ },
+ "Resources": {
+  "S3Bucket": {
+   "DeletionPolicy": "Retain",
+   "Properties": {
+    "AccessControl": "Private",
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "KMSMasterKeyID": "arn:aws:kms:us-east-1:477756349310:key/1f081061-46b1-4e77-b6c4-8ff66bf7b449",
+        "SSEAlgorithm": "aws:kms"
+       }
+      }
+     ]
+    },
+    "BucketName": "polystudents3-aurelien",
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "VersioningConfiguration": {
+     "Status": "Enabled"
+    }
+   },
+   "Type": "AWS::S3::Bucket"
+  }
+ }
+}
