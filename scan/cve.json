@@ -1,0 +1,163 @@
+[
+  {
+    "Target": "s3_cloudtrail.json",
+    "ID": "AWS-0015",
+    "Description": "Using AWS managed keys does not allow for fine grained control.  Using Customer managed keys provides comprehensive control over cryptographic keys, enabling management of policies, permissions, and rotation, thus enhancing security and compliance measures for sensitive data and systems.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "s3_cloudtrail.json",
+    "ID": "AWS-0016",
+    "Description": "Illicit activity could be removed from the logs. Log validation should be activated on Cloudtrail logs to prevent the tampering of the underlying data in the S3 bucket. It is feasible that a rogue actor compromising an AWS account might want to modify the log data to remove trace of their actions.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "s3_cloudtrail.json",
+    "ID": "AWS-0132",
+    "Description": "Encryption using AWS keys provides protection for your S3 buckets. To gain greater control over encryption, such as key rotation, access policies, and auditability, use customer managed keys (CMKs) with SSE-KMS.\nNote that SSE-KMS is not supported for S3 server access logging destination buckets; in such cases, use SSE-S3 instead.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc.json",
+    "ID": "AWS-0107",
+    "Description": "Security groups provide stateful filtering of ingress and egress network traffic to AWS\nresources. It is recommended that no security group allows unrestricted ingress access to\nremote server administration ports, such as SSH to port 22 and RDP to port 3389.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc.json",
+    "ID": "AWS-0107",
+    "Description": "Security groups provide stateful filtering of ingress and egress network traffic to AWS\nresources. It is recommended that no security group allows unrestricted ingress access to\nremote server administration ports, such as SSH to port 22 and RDP to port 3389.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc.json",
+    "ID": "AWS-0164",
+    "Description": "You should limit the provision of public IP addresses for resources. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc.json",
+    "ID": "AWS-0164",
+    "Description": "You should limit the provision of public IP addresses for resources. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0028",
+    "Description": "IMDS v2 (Instance Metadata Service) introduced session authentication tokens which improve security when talking to IMDS.\n\nBy default <code>aws_instance</code> resource sets IMDS session auth tokens to be optional.\n\nTo fully protect IMDS you need to enable session tokens by using <code>metadata_options</code> block and its <code>http_tokens</code> variable set to <code>required</code>.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0028",
+    "Description": "IMDS v2 (Instance Metadata Service) introduced session authentication tokens which improve security when talking to IMDS.\n\nBy default <code>aws_instance</code> resource sets IMDS session auth tokens to be optional.\n\nTo fully protect IMDS you need to enable session tokens by using <code>metadata_options</code> block and its <code>http_tokens</code> variable set to <code>required</code>.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0028",
+    "Description": "IMDS v2 (Instance Metadata Service) introduced session authentication tokens which improve security when talking to IMDS.\n\nBy default <code>aws_instance</code> resource sets IMDS session auth tokens to be optional.\n\nTo fully protect IMDS you need to enable session tokens by using <code>metadata_options</code> block and its <code>http_tokens</code> variable set to <code>required</code>.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0028",
+    "Description": "IMDS v2 (Instance Metadata Service) introduced session authentication tokens which improve security when talking to IMDS.\n\nBy default <code>aws_instance</code> resource sets IMDS session auth tokens to be optional.\n\nTo fully protect IMDS you need to enable session tokens by using <code>metadata_options</code> block and its <code>http_tokens</code> variable set to <code>required</code>.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0107",
+    "Description": "Security groups provide stateful filtering of ingress and egress network traffic to AWS\nresources. It is recommended that no security group allows unrestricted ingress access to\nremote server administration ports, such as SSH to port 22 and RDP to port 3389.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0107",
+    "Description": "Security groups provide stateful filtering of ingress and egress network traffic to AWS\nresources. It is recommended that no security group allows unrestricted ingress access to\nremote server administration ports, such as SSH to port 22 and RDP to port 3389.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0131",
+    "Description": "Block devices should be encrypted to ensure sensitive data is held securely at rest.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0131",
+    "Description": "Block devices should be encrypted to ensure sensitive data is held securely at rest.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0131",
+    "Description": "Block devices should be encrypted to ensure sensitive data is held securely at rest.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0131",
+    "Description": "Block devices should be encrypted to ensure sensitive data is held securely at rest.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0164",
+    "Description": "You should limit the provision of public IP addresses for resources. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_ec2.json",
+    "ID": "AWS-0164",
+    "Description": "You should limit the provision of public IP addresses for resources. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_flowlogs.json",
+    "ID": "AWS-0107",
+    "Description": "Security groups provide stateful filtering of ingress and egress network traffic to AWS\nresources. It is recommended that no security group allows unrestricted ingress access to\nremote server administration ports, such as SSH to port 22 and RDP to port 3389.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_flowlogs.json",
+    "ID": "AWS-0107",
+    "Description": "Security groups provide stateful filtering of ingress and egress network traffic to AWS\nresources. It is recommended that no security group allows unrestricted ingress access to\nremote server administration ports, such as SSH to port 22 and RDP to port 3389.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_flowlogs.json",
+    "ID": "AWS-0164",
+    "Description": "You should limit the provision of public IP addresses for resources. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  },
+  {
+    "Target": "vpc_flowlogs.json",
+    "ID": "AWS-0164",
+    "Description": "You should limit the provision of public IP addresses for resources. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application.\n",
+    "CVSSv3": null,
+    "Severity": "HIGH"
+  }
+]
