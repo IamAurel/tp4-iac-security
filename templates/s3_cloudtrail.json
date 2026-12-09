@@ -1,0 +1,209 @@
+{
+    "Description": "S3 bucket",
+    "Outputs": {
+        "S3Bucket": {
+            "Description": "Bucket Created! ;)",
+            "Value": {
+                "Ref": "S3Bucket"
+            }
+        },
+        "S3BucketBack": {
+            "Description": "Backup bucket (replica)",
+            "Value": {
+                "Ref": "S3BucketBack"
+            }
+        },
+        "TrailName": {
+            "Description": "CloudTrail trail (object write/delete events)",
+            "Value": {
+                "Ref": "S3Trail"
+            }
+        }
+    },
+    "Resources": {
+        "S3Bucket": {
+            "Properties": {
+                "BucketName": "polystudents3-aurelien",
+                "AccessControl": "Private",
+                "PublicAccessBlockConfiguration": {
+                    "BlockPublicAcls": true,
+                    "BlockPublicPolicy": true,
+                    "IgnorePublicAcls": true,
+                    "RestrictPublicBuckets": true
+                },
+                "BucketEncryption": {
+                    "ServerSideEncryptionConfiguration": [
+                        {
+                            "ServerSideEncryptionByDefault": {
+                                "SSEAlgorithm": "aws:kms",
+                                "KMSMasterKeyID": "arn:aws:kms:us-east-1:477756349310:key/1f081061-46b1-4e77-b6c4-8ff66bf7b449"
+                            }
+                        }
+                    ]
+                },
+                "VersioningConfiguration": {
+                    "Status": "Enabled"
+                },
+                "ReplicationConfiguration": {
+                    "Role": "arn:aws:iam::477756349310:role/LabRole",
+                    "Rules": [
+                        {
+                            "Id": "ReplicateAllToBackup",
+                            "Status": "Enabled",
+                            "Priority": 1,
+                            "Filter": {
+                                "Prefix": ""
+                            },
+                            "DeleteMarkerReplication": {
+                                "Status": "Enabled"
+                            },
+                            "SourceSelectionCriteria": {
+                                "SseKmsEncryptedObjects": {
+                                    "Status": "Enabled"
+                                }
+                            },
+                            "Destination": {
+                                "Bucket": {
+                                    "Fn::GetAtt": [
+                                        "S3BucketBack",
+                                        "Arn"
+                                    ]
+                                },
+                                "EncryptionConfiguration": {
+                                    "ReplicaKmsKeyID": "arn:aws:kms:us-east-1:477756349310:key/1f081061-46b1-4e77-b6c4-8ff66bf7b449"
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "Type": "AWS::S3::Bucket",
+            "DeletionPolicy": "Retain"
+        },
+        "S3BucketBack": {
+            "Properties": {
+                "BucketName": "polystudents3-back-aurelien",
+                "AccessControl": "Private",
+                "PublicAccessBlockConfiguration": {
+                    "BlockPublicAcls": true,
+                    "BlockPublicPolicy": true,
+                    "IgnorePublicAcls": true,
+                    "RestrictPublicBuckets": true
+                },
+                "BucketEncryption": {
+                    "ServerSideEncryptionConfiguration": [
+                        {
+                            "ServerSideEncryptionByDefault": {
+                                "SSEAlgorithm": "aws:kms",
+                                "KMSMasterKeyID": "arn:aws:kms:us-east-1:477756349310:key/1f081061-46b1-4e77-b6c4-8ff66bf7b449"
+                            }
+                        }
+                    ]
+                },
+                "VersioningConfiguration": {
+                    "Status": "Enabled"
+                }
+            },
+            "Type": "AWS::S3::Bucket",
+            "DeletionPolicy": "Retain"
+        },
+        "TrailBucket": {
+            "Type": "AWS::S3::Bucket",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+                "BucketName": "polystudents3-trail-aurelien",
+                "AccessControl": "Private",
+                "PublicAccessBlockConfiguration": {
+                    "BlockPublicAcls": true,
+                    "BlockPublicPolicy": true,
+                    "IgnorePublicAcls": true,
+                    "RestrictPublicBuckets": true
+                },
+                "BucketEncryption": {
+                    "ServerSideEncryptionConfiguration": [
+                        {
+                            "ServerSideEncryptionByDefault": {
+                                "SSEAlgorithm": "AES256"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        "TrailBucketPolicy": {
+            "Type": "AWS::S3::BucketPolicy",
+            "Properties": {
+                "Bucket": {
+                    "Ref": "TrailBucket"
+                },
+                "PolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                        {
+                            "Sid": "AWSCloudTrailAclCheck",
+                            "Effect": "Allow",
+                            "Principal": {
+                                "Service": "cloudtrail.amazonaws.com"
+                            },
+                            "Action": "s3:GetBucketAcl",
+                            "Resource": "arn:aws:s3:::polystudents3-trail-aurelien",
+                            "Condition": {
+                                "StringEquals": {
+                                    "aws:SourceArn": {
+                                        "Fn::Sub": "arn:aws:cloudtrail:${AWS::Region}:${AWS::AccountId}:trail/polystudents3-aurelien-trail"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "Sid": "AWSCloudTrailWrite",
+                            "Effect": "Allow",
+                            "Principal": {
+                                "Service": "cloudtrail.amazonaws.com"
+                            },
+                            "Action": "s3:PutObject",
+                            "Resource": {
+                                "Fn::Sub": "arn:aws:s3:::polystudents3-trail-aurelien/AWSLogs/${AWS::AccountId}/*"
+                            },
+                            "Condition": {
+                                "StringEquals": {
+                                    "s3:x-amz-acl": "bucket-owner-full-control",
+                                    "aws:SourceArn": {
+                                        "Fn::Sub": "arn:aws:cloudtrail:${AWS::Region}:${AWS::AccountId}:trail/polystudents3-aurelien-trail"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        "S3Trail": {
+            "Type": "AWS::CloudTrail::Trail",
+            "DependsOn": "TrailBucketPolicy",
+            "Properties": {
+                "TrailName": "polystudents3-aurelien-trail",
+                "S3BucketName": {
+                    "Ref": "TrailBucket"
+                },
+                "IsLogging": true,
+                "IsMultiRegionTrail": false,
+                "IncludeGlobalServiceEvents": false,
+                "EventSelectors": [
+                    {
+                        "ReadWriteType": "WriteOnly",
+                        "IncludeManagementEvents": false,
+                        "DataResources": [
+                            {
+                                "Type": "AWS::S3::Object",
+                                "Values": [
+                                    "arn:aws:s3:::polystudents3-aurelien/"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}
